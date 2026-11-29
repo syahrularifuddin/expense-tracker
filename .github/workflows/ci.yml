@@ -6,31 +6,18 @@ on:
 jobs:
   backend:
     name: Backend tests
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: backend
-      - run: cargo test --locked
+    uses: syahrularifuddin/workflows/.github/workflows/rust.yml@main
+    with:
+      working_directory: backend
+      fmt: false
+      clippy: false
+      test_args: --locked
 
   frontend:
     name: Frontend lint and build
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
+    uses: syahrularifuddin/workflows/.github/workflows/js.yml@main
+    with:
+      working_directory: frontend
+      run: |
+        npm run lint
+        npm run build
