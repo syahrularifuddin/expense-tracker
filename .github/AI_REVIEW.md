@@ -1,6 +1,6 @@
 # AI PR reviewer setup
 
-This workflow submits GitHub App reviews after the existing **Continuous Integration** workflow (`ci.yml`) succeeds for the current PR head. Existing CI and production deployment workflows are unchanged. The trusted script accepts `CI_WORKFLOW` (default `ci.yml`); workflow_run workflow names must match the CI name. Invalid model output, findings, stale heads and processing errors fail closed.
+This workflow submits GitHub App reviews after the existing **Continuous Integration** workflow (`ci.yml`) succeeds for the current PR head. Existing CI and production deployment workflows are unchanged. The trusted script accepts `CI_WORKFLOW` (default `ci.yml`); workflow_run workflow names must match the CI name. Invalid model output, findings, stale heads and processing errors fail closed. Findings that name a line on the diff are posted as inline review comments on that line; findings without a valid diff line stay in the review body.
 ## Administrator setup (not performed by this change)
 
 1. Create a dedicated GitHub App with repository permissions **Contents: read**, **Pull requests: read/write**, **Actions: read**. Install it only on this repository. No webhook is needed. Do not use the PR author's identity.

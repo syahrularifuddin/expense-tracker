@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { main, validateReview  } from './llm-review.mjs';
+import { commentableLines, main, splitFindings, validateReview } from './llm-review.mjs';
 
 test('accepts structured approval and actionable rejection', () => {
   assert.equal(validateReview({ decision: 'approve', summary: 'No defects found', findings: [] }, []).decision, 'approve');
@@ -43,4 +43,18 @@ test('status gate uses separate credentials and fails closed on invalid CI or st
     globalThis.fetch = originalFetch;
     process.env = saved;
   }
+});
+
+test('anchors findings on diff lines as inline comments and keeps the rest in the body', () => {
+  const patch = '@@ -1,3 +1,4 @@\n keep\n-old\n+new\n+added\n ctx\n@@ -20,2 +21,2 @@\n x\n+y';
+  assert.deepEqual([...commentableLines(patch)], [1, 2, 3, 4, 21, 22]);
+  const files = [{ filename: 'a.js', patch }];
+  const { comments, general } = splitFindings([
+    { path: 'a.js', line: 3, severity: 'high', description: 'bug' },
+    { path: 'a.js', line: 10, severity: 'low', description: 'outside diff' },
+    { path: 'a.js', severity: 'medium', description: 'file-level' }
+  ], files);
+  assert.deepEqual(comments, [{ path: 'a.js', line: 3, side: 'RIGHT', body: '**high**: bug' }]);
+  assert.equal(general.length, 2);
+  assert.throws(() => validateReview({ decision: 'request_changes', summary: 's', findings: [{ path: 'a.js', line: '3', severity: 'high', description: 'd' }] }, ['a.js']));
 });
