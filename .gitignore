@@ -3,3 +3,6 @@ node_modules/
 .next/
 .env
 .env.local
+
+# OS files
+.DS_Store
