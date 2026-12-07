@@ -108,7 +108,7 @@ function CategoriesCard() {
       <CardContent className="grid gap-3">
         <ul className="flex flex-wrap gap-1.5">
           {categories.data?.map((c) => (
-            <li key={c.id} className="flex h-8 items-center gap-2 rounded-full bg-secondary pr-1 pl-3">
+            <li key={c.id} className="flex h-8 items-center gap-2 rounded-full bg-muted pr-1 pl-3">
               <span className="size-2 rounded-full" style={{ background: categoryColor(c.name, c.color) ?? "var(--muted-foreground)" }} aria-hidden />
               {c.name}
               {c.is_default ? (

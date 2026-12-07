@@ -56,16 +56,16 @@ export function jakartaInputToIso(value: string): string {
 // Halo palette for the built-in categories; overrides the color stored in the DB.
 // ponytail: matched by name, so a custom category named like a default gets its color too.
 const CATEGORY_COLORS: Record<string, string> = {
-  "Makanan & Minuman": "#A94511",
-  Transportasi: "#2A63BD",
-  Belanja: "#17794D",
-  Tagihan: "#B53844",
-  Hiburan: "#6E5AA8",
-  Kesehatan: "#3F7F86",
-  Transfer: "#57665D",
-  "Top Up": "#9AA89F",
-  Pemasukan: "#17794D",
-  Lainnya: "#9AA89F",
+  "Makanan & Minuman": "#D9620B",
+  Transportasi: "#1456F0",
+  Belanja: "#7B4FD6",
+  Tagihan: "#C4302B",
+  Hiburan: "#B5359B",
+  Kesehatan: "#0F8A8A",
+  Transfer: "#646A73",
+  "Top Up": "#8F959E",
+  Pemasukan: "#18794E",
+  Lainnya: "#8F959E",
 };
 
 export const categoryColor = (name: string, color: string | null) => CATEGORY_COLORS[name] ?? color;

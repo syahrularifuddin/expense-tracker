@@ -7,10 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-dm-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-dm-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -39,107 +38,112 @@
   --color-track: var(--track);
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
-  /* Halo: pill controls (rounded-full), fields 16px, cards & dialogs 24px. */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.625rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 1.25rem;
-  --radius-3xl: 2rem;
-  --radius-4xl: 2rem;
+  --shadow-bar: var(--shadow-bar);
+  /* Halo (halosyahrul.com tokens.css): pill buttons, 4px chips, 6px fields,
+     12px cards, 20px panels. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+  --radius-4xl: 1.5rem;
 }
 
-/* Halo design system (halosyahrul.com/docs/colors): sage base-100 canvas, deep green
-   primary, burnt-orange secondary, blue accent, rose error. Surfaces are white (light)
-   or base-200 (dark); green is the highlight, orange/brown means money going out. */
+/* Halo design system, from halosyahrul.com src/lib/styles/tokens.css: DM Sans,
+   #1456f0 blue primary, white surfaces on a #f5f6f7 canvas, hairline borders, soft
+   blue-grey shadows. Halo has no money colours, so income is green and expense is
+   orange (Halo's accent, darkened to 3:1 for chart fills). Every text pair >= 4.5:1. */
 :root {
-  --background: #f4f7f0;
-  --foreground: #15241c;
+  --background: #f5f6f7;
+  --foreground: #1f2329;
   --card: #ffffff;
-  --card-foreground: #15241c;
+  --card-foreground: #1f2329;
   --popover: #ffffff;
-  --popover-foreground: #15241c;
-  --primary: #17794d;
+  --popover-foreground: #1f2329;
+  --primary: #1456f0;
   --primary-foreground: #ffffff;
-  --secondary: #e8eee2;
-  --secondary-foreground: #15241c;
-  --muted: #e8eee2;
-  --muted-foreground: #57665d;
-  --accent: #e8eee2;
-  --accent-foreground: #15241c;
-  --destructive: #b53844;
-  --brand: #17794d;
-  --brand-soft: #dcf0e3;
+  --secondary: #f0f4ff;
+  --secondary-foreground: #1456f0;
+  --muted: #f5f6f7;
+  --muted-foreground: #646a73;
+  --accent: #f0f4ff;
+  --accent-foreground: #1f2329;
+  --destructive: #c4302b;
+  --brand: #1456f0;
+  --brand-soft: #e1eaff;
   --brand-foreground: #ffffff;
-  --success: #17794d;
-  --track: #dde5d6;
-  --border: #dde5d6;
-  --input: #dde5d6;
-  --ring: #17794d;
-  --chart-1: #a94511;
-  --chart-2: #17794d;
-  --chart-3: #2a63bd;
-  --chart-4: #dde5d6;
-  --chart-5: #b53844;
-  --radius: 1rem;
-  --shadow-card: 0 1px 2px rgba(21, 36, 28, 0.04), 0 8px 24px rgba(21, 36, 28, 0.07);
-  --shadow-pop: 0 16px 36px rgba(21, 36, 28, 0.14);
+  --success: #18794e;
+  --track: #eff0f1;
+  --border: #dee0e3;
+  --input: #8f959e;
+  --ring: #336df4;
+  --chart-1: #d9620b;
+  --chart-2: #18794e;
+  --chart-3: #1456f0;
+  --chart-4: #d0d3d6;
+  --chart-5: #c4302b;
+  --radius: 0.75rem;
+  --shadow-card: 0 4px 8px rgba(31, 35, 41, 0.03), 0 3px 6px -6px rgba(31, 35, 41, 0.05), 0 6px 18px 6px rgba(31, 35, 41, 0.03);
+  --shadow-pop: 0 4px 12px rgba(31, 35, 41, 0.08), 0 12px 32px rgba(31, 35, 41, 0.1);
+  --shadow-bar: 0 6px 18px 3px rgba(0, 0, 0, 0.03), 0 3px 6px -6px rgba(0, 0, 0, 0.05);
 
-  /* Soft tag pairs straight from the docs; every fg/bg pair below is >= 4.5:1. */
-  --loz-success-bg: #dcf0e3;
-  --loz-success-fg: #17794d;
-  --loz-danger-bg: #fbe3e3;
-  --loz-danger-fg: #b53844;
-  --loz-info-bg: #e1eafa;
-  --loz-info-fg: #2a63bd;
-  --loz-warning-bg: #fbe6da;
-  --loz-warning-fg: #a94511;
-  --loz-neutral-bg: #e8eee2;
-  --loz-neutral-fg: #57665d;
+  --loz-success-bg: #e3f4ea;
+  --loz-success-fg: #18794e;
+  --loz-danger-bg: #fde8e7;
+  --loz-danger-fg: #c4302b;
+  --loz-info-bg: #e1eaff;
+  --loz-info-fg: #1456f0;
+  --loz-warning-bg: #fff0e3;
+  --loz-warning-fg: #a34e00;
+  --loz-neutral-bg: #eff0f1;
+  --loz-neutral-fg: #646a73;
 }
 
+/* Halo's dark theme: #16181c canvas, #1e2125 surfaces, #7aa2ff blue for text. */
 .dark {
-  --background: #0f1512;
-  --foreground: #e9f0ea;
-  --card: #161e19;
-  --card-foreground: #e9f0ea;
-  --popover: #161e19;
-  --popover-foreground: #e9f0ea;
-  --primary: #5fd39b;
-  --primary-foreground: #0f1512;
-  --secondary: #232d27;
-  --secondary-foreground: #e9f0ea;
-  --muted: #232d27;
-  --muted-foreground: #9aa89f;
-  --accent: #232d27;
-  --accent-foreground: #e9f0ea;
-  --destructive: #e98a8f;
-  --brand: #5fd39b;
-  --brand-soft: #173326;
-  --brand-foreground: #0f1512;
+  --background: #16181c;
+  --foreground: #e6e8eb;
+  --card: #1e2125;
+  --card-foreground: #e6e8eb;
+  --popover: #1e2125;
+  --popover-foreground: #e6e8eb;
+  --primary: #1456f0;
+  --primary-foreground: #ffffff;
+  --secondary: #1e2633;
+  --secondary-foreground: #7aa2ff;
+  --muted: #262a30;
+  --muted-foreground: #a3a9b2;
+  --accent: #222a3a;
+  --accent-foreground: #e6e8eb;
+  --destructive: #f08a8a;
+  --brand: #7aa2ff;
+  --brand-soft: #1e2633;
+  --brand-foreground: #16181c;
   --success: #5fd39b;
-  --track: #232d27;
-  --border: #232d27;
-  --input: #2d3a32;
-  --ring: #5fd39b;
+  --track: #262a30;
+  --border: #353a42;
+  --input: #6e747d;
+  --ring: #7aa2ff;
   --chart-1: #f29a6b;
   --chart-2: #5fd39b;
-  --chart-3: #8fb6f2;
-  --chart-4: #2d3a32;
-  --chart-5: #e98a8f;
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
-  --shadow-pop: 0 16px 36px rgba(0, 0, 0, 0.4);
+  --chart-3: #7aa2ff;
+  --chart-4: #353a42;
+  --chart-5: #f08a8a;
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --shadow-pop: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --shadow-bar: 0 6px 18px rgba(0, 0, 0, 0.3);
 
   --loz-success-bg: #173326;
   --loz-success-fg: #5fd39b;
   --loz-danger-bg: #3a2224;
-  --loz-danger-fg: #e98a8f;
-  --loz-info-bg: #1b2a44;
-  --loz-info-fg: #8fb6f2;
+  --loz-danger-fg: #f08a8a;
+  --loz-info-bg: #1e2633;
+  --loz-info-fg: #7aa2ff;
   --loz-warning-bg: #3a2416;
-  --loz-warning-fg: #f29a6b;
-  --loz-neutral-bg: #232d27;
-  --loz-neutral-fg: #9aa89f;
+  --loz-warning-fg: #ff9a4a;
+  --loz-neutral-bg: #262a30;
+  --loz-neutral-fg: #a3a9b2;
 }
 
 @layer base {
@@ -150,20 +154,20 @@
     @apply bg-background text-foreground;
     font-size: 15px;
     line-height: 22px;
+    -webkit-font-smoothing: antialiased;
   }
   html {
     @apply font-sans;
   }
-  /* Halo: titles in Space Grotesk. */
   h1, h2, h3 {
-    @apply font-heading;
+    letter-spacing: -0.008em;
   }
 }
 
 @layer components {
-  /* Pill status: latar lembut, teks berwarna, titik opsional. */
+  /* Status chip: soft background, coloured text, optional dot. */
   .lozenge {
-    @apply inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-sm font-medium whitespace-nowrap;
+    @apply inline-flex h-6 items-center gap-1.5 rounded-sm px-2 text-xs font-medium whitespace-nowrap;
     background: var(--loz-neutral-bg);
     color: var(--loz-neutral-fg);
   }
@@ -177,10 +181,10 @@
   .lozenge[data-tone="info"] { background: var(--loz-info-bg); color: var(--loz-info-fg); }
   .lozenge[data-tone="warning"] { background: var(--loz-warning-bg); color: var(--loz-warning-fg); }
 
-  /* <select>, <input type=date|month> native dengan bentuk pill. */
+  /* <select>, <input type=date|month> native, Halo field (6px radius). */
   .field {
-    @apply h-9 min-w-0 rounded-full border border-input bg-card px-3.5 text-sm outline-none
-      focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40;
+    @apply h-9 min-w-0 rounded-md border border-input bg-card px-3 text-sm outline-none
+      focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20;
   }
 
   .no-scrollbar { scrollbar-width: none; }

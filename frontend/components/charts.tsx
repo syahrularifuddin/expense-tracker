@@ -9,14 +9,14 @@ const tooltip = {
   contentStyle: {
     background: "var(--popover)",
     border: "none",
-    borderRadius: 14,
+    borderRadius: 12,
     boxShadow: "var(--shadow-pop)",
     color: "var(--popover-foreground)",
     fontSize: 13,
   },
   itemStyle: { color: "var(--popover-foreground)" },
   formatter: (v: unknown) => rupiah(Number(v)),
-  cursor: { fill: "var(--muted)", radius: 6 },
+  cursor: { fill: "var(--accent)", radius: 6 },
 };
 const axis = { tick: { fill: "var(--muted-foreground)", fontSize: 12 }, tickLine: false, axisLine: false };
 
