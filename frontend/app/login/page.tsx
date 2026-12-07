@@ -10,12 +10,12 @@ export default function LoginPage() {
   const mock = process.env.MOCK_GMAIL === "true";
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-background p-4">
-      <div className="w-full max-w-sm rounded-xl bg-card p-8 text-center shadow-card sm:p-10">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand text-brand-foreground">
+    <main className="flex min-h-dvh items-center justify-center bg-[linear-gradient(rgba(227,241,255,0.6)_0,var(--background)_100%)] p-4 dark:bg-[linear-gradient(rgba(30,45,70,0.6)_0,var(--background)_100%)]">
+      <div className="w-full max-w-sm rounded-3xl border border-border/70 bg-card p-8 text-center shadow-card sm:p-10">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-[14px] bg-primary text-primary-foreground">
           <Wallet className="size-5" aria-hidden />
         </span>
-        <h1 className="mt-4 text-2xl font-semibold tracking-tight">Expense Tracker</h1>
+        <h1 className="mt-5 text-[27px] leading-9 font-semibold">Expense Tracker</h1>
         <p className="mt-2 text-muted-foreground">
           Transaksi tercatat otomatis dari notifikasi email bank dan e-wallet di Gmail kamu.
         </p>
