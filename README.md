@@ -151,3 +151,7 @@ cd frontend && npm run lint && npm run build
 - A full sync is capped at 5,000 emails.
 - Polling only, no Pub/Sub push. Single currency (IDR). No production deployment
   configuration.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
