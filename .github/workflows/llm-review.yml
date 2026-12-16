@@ -1,4 +1,5 @@
-# Thin caller: the review logic and script live in syahrularifuddin/workflows.
+# Thin caller: the review logic, script and docs live in syahrularifuddin/workflows.
+# Setup and secrets: https://github.com/syahrularifuddin/workflows#callers
 name: AI PR Review
 
 on:
